@@ -1,0 +1,4 @@
+﻿Algorithm,Rows,Num_Features,PR_AUC,Time_Sec,Features
+GreedyAdd,50000,4,0.2302,22.15,"amount_to_avg_ratio, ip_address_risk_score, merchant_category_money_transfer, failed_pin_attempts_24h"
+GreedyAdd,200000,8,0.2021,131.45,"amount_to_avg_ratio, card_present, customer_tenure_days, failed_pin_attempts_24h, num_transactions_last_1h, hour_of_day, transaction_type_chip, account_balance"
+GreedyAdd,1000000,7,0.2097,621.03,"amount_to_avg_ratio, ip_address_risk_score, customer_tenure_days, card_present, distance_from_last_transaction_km, failed_pin_attempts_24h, distance_from_home_km"

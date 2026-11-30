@@ -1,0 +1,29 @@
+{
+    "model_name": "RandomForest",
+    "model_file": "RandomForest-2026-11-30-16-39-28.joblib",
+    "created_at": "2026-11-30-16-39-28",
+    "feature_set_name": "GreedyAdd (8)",
+    "features": [
+        "amount_to_avg_ratio",
+        "ip_address_risk_score",
+        "customer_tenure_days",
+        "failed_pin_attempts_24h",
+        "card_present",
+        "merchant_category_jewelry",
+        "account_balance",
+        "transaction_type_swipe"
+    ],
+    "threshold": 0.811,
+    "hyperparameters": {
+        "n_estimators": 80,
+        "max_depth": 12,
+        "class_weight": "balanced"
+    },
+    "metrics": {
+        "ROC-AUC": 0.8142,
+        "PR-AUC": 0.1752,
+        "F1": 0.2492,
+        "Precision": 0.2392,
+        "Recall": 0.26
+    }
+}

@@ -1,0 +1,48 @@
+{
+    "model_name": "LogisticRegression",
+    "model_file": "LogisticRegression-2026-11-30-16-38-38.joblib",
+    "created_at": "2026-11-30-16-38-38",
+    "feature_set_name": "ElasticNet (26)",
+    "features": [
+        "is_night",
+        "amount_to_avg_ratio",
+        "customer_tenure_days",
+        "income_band",
+        "card_present",
+        "num_transactions_last_1h",
+        "distance_from_home_km",
+        "distance_from_last_transaction_km",
+        "ip_address_risk_score",
+        "failed_pin_attempts_24h",
+        "merchant_category_crypto_exchange",
+        "merchant_category_electronics",
+        "merchant_category_entertainment",
+        "merchant_category_fuel",
+        "merchant_category_gambling",
+        "merchant_category_gaming",
+        "merchant_category_grocery",
+        "merchant_category_health",
+        "merchant_category_jewelry",
+        "merchant_category_money_transfer",
+        "merchant_category_online_retail",
+        "merchant_category_restaurant",
+        "merchant_category_utilities",
+        "transaction_type_manual_entry",
+        "transaction_type_online",
+        "device_type_unknown"
+    ],
+    "threshold": 0.899,
+    "hyperparameters": {
+        "class_weight": "balanced",
+        "max_iter": 500,
+        "C": 1.0,
+        "random_state": 42
+    },
+    "metrics": {
+        "ROC-AUC": 0.8458,
+        "PR-AUC": 0.2437,
+        "F1": 0.2941,
+        "Precision": 0.3128,
+        "Recall": 0.2775
+    }
+}

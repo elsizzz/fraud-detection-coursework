@@ -1,0 +1,52 @@
+{
+    "model_name": "LightGBM",
+    "model_file": "LightGBM-2026-11-30-16-38-48.joblib",
+    "created_at": "2026-11-30-16-38-48",
+    "feature_set_name": "SPA (30)",
+    "features": [
+        "day_of_week",
+        "is_night",
+        "avg_amount_30d",
+        "amount_to_avg_ratio",
+        "customer_tenure_days",
+        "income_band",
+        "card_present",
+        "num_transactions_last_24h",
+        "minutes_since_last_transaction",
+        "distance_from_last_transaction_km",
+        "is_foreign_transaction",
+        "ip_address_risk_score",
+        "failed_pin_attempts_24h",
+        "merchant_category_crypto_exchange",
+        "merchant_category_entertainment",
+        "merchant_category_fuel",
+        "merchant_category_gambling",
+        "merchant_category_gaming",
+        "merchant_category_grocery",
+        "merchant_category_health",
+        "merchant_category_money_transfer",
+        "merchant_category_restaurant",
+        "merchant_category_travel",
+        "transaction_type_chip",
+        "transaction_type_contactless",
+        "transaction_type_manual_entry",
+        "transaction_type_swipe",
+        "device_type_ios",
+        "device_type_unknown",
+        "device_type_web_desktop"
+    ],
+    "threshold": 0.879,
+    "hyperparameters": {
+        "n_estimators": 150,
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "class_weight": "balanced"
+    },
+    "metrics": {
+        "ROC-AUC": 0.8391,
+        "PR-AUC": 0.2169,
+        "F1": 0.2781,
+        "Precision": 0.2946,
+        "Recall": 0.2634
+    }
+}

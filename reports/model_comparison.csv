@@ -1,0 +1,13 @@
+﻿Feature_Set,Num_Features,Model,Train_Time_Sec,ROC-AUC,PR-AUC,F1,Precision,Recall
+All (45),45,LogisticRegression,16.87,0.8459,0.2437,0.1205,0.0657,0.7351
+ElasticNet (26),26,LogisticRegression,10.13,0.8458,0.2437,0.1211,0.0659,0.7392
+SPA (30),30,LogisticRegression,11.37,0.8414,0.2386,0.1185,0.0645,0.733
+All (45),45,LightGBM,8.82,0.8424,0.2229,0.1221,0.0666,0.7279
+GreedyAdd (8),8,LogisticRegression,6.03,0.8247,0.2223,0.1111,0.0602,0.7161
+ElasticNet (26),26,LightGBM,5.27,0.8421,0.2216,0.1207,0.0658,0.7315
+SPA (30),30,LightGBM,5.46,0.8381,0.2168,0.1183,0.0644,0.722
+GreedyAdd (8),8,LightGBM,4.11,0.8228,0.2053,0.1113,0.0604,0.7048
+GreedyAdd (8),8,RandomForest,29.12,0.814,0.1731,0.1244,0.0692,0.6182
+ElasticNet (26),26,RandomForest,35.89,0.8291,0.1675,0.1391,0.0782,0.6267
+All (45),45,RandomForest,47.73,0.8258,0.1591,0.1421,0.0803,0.6156
+SPA (30),30,RandomForest,38.26,0.8261,0.1583,0.1318,0.0734,0.6457
