@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
 from predictor import FraudPredictor
 
 
-# Словари: (Русское название для интерфейса, исходное значение для модели)
+# Словари
 MERCHANT_CATEGORIES = [
     ("Криптобиржа", "crypto_exchange"),
     ("Денежный перевод", "money_transfer"),
@@ -65,7 +65,8 @@ class FraudDetectionApp(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Классификация мошеннических финансовых операций")
-        self.setFixedSize(780, 650)
+        self.resize(880, 720)
+        self.setMinimumSize(780, 680)
 
         try:
             self.predictor = FraudPredictor()
@@ -90,12 +91,12 @@ class FraudDetectionApp(QMainWindow):
                 font-size: 12px;
                 color: #6b7280;
             }
-            QLineEdit, QComboBox {
-                padding: 6px 8px;
+            QLineEdit {
+                padding: 4px 10px;
+                min-height: 28px;
                 border: 1px solid #cbd5e1;
-                border-radius: 5px;
+                border-radius: 6px;
                 background-color: #ffffff;
-                font-size: 13px;
             }
             QLineEdit:focus, QComboBox:focus {
                 border: 1px solid #2563eb;
@@ -128,6 +129,12 @@ class FraudDetectionApp(QMainWindow):
                 font-family: Consolas, monospace;
                 font-size: 12px;
             }
+            QPushButton#HelpBtn {
+                background-color: #64748b;
+            }
+            QPushButton#HelpBtn:hover {
+                background-color: #475569;
+            }
         """)
 
     def _build_ui(self):
@@ -158,6 +165,16 @@ class FraudDetectionApp(QMainWindow):
         btn_info = QPushButton("Параметры модели")
         btn_info.clicked.connect(self._show_model_info)
         model_bar.addWidget(btn_info)
+        model_bar.addStretch()
+        main_layout.addLayout(model_bar)
+
+    
+
+        btn_help = QPushButton("Справка")
+        btn_help.setObjectName("HelpBtn")
+        btn_help.clicked.connect(self._show_help)
+        model_bar.addWidget(btn_help)
+
         model_bar.addStretch()
         main_layout.addLayout(model_bar)
 
@@ -205,6 +222,29 @@ class FraudDetectionApp(QMainWindow):
             f"Метрики на тесте:\n{metrics_str}"
         )
         QMessageBox.information(self, "Параметры выбранной модели", text)
+
+    def _show_help(self):
+        help_text = (
+            "Руководство пользователя\n\n"
+            "1. Выбор активной модели:\n"
+            "   В выпадающем списке сверху можно переключаться между обученными "
+            "моделями из папки models/saved_models/. Кнопка «Параметры модели» "
+            "показывает гиперпараметры, порог и метрики из JSON-файла.\n\n"
+            "2. Проверка одной транзакции:\n"
+            "   • Заполните числовые параметры операции.\n"
+            "   • Средняя сумма за 30 дней должна быть больше 0.\n"
+            "   • Оценка риска IP-адреса задается в диапазоне от 0.0 до 1.0.\n"
+            "   • Выберите категорию продавца, тип транзакции, устройство и флажки.\n"
+            "   • Нажмите «Проверить транзакцию» — система рассчитает вероятность "
+            "мошенничества и сравнит ее с оптимальным порогом модели.\n\n"
+            "3. Пакетная проверка CSV:\n"
+            "   Перейдите на вторую вкладку, выберите CSV-файл в формате исходного "
+            "датасета и сохраните итоговый файл с добавленными столбцами "
+            "fraud_probability и predicted_is_fraud.\n\n"
+            "4. Журнал работы:\n"
+            "   Все проверки автоматически записываются в файл logs/predictions.log."
+        )
+        QMessageBox.information(self, "Справка", help_text)
 
     def _create_single_tab(self) -> QWidget:
         tab = QWidget()
@@ -306,6 +346,9 @@ class FraudDetectionApp(QMainWindow):
     def _on_predict_single(self):
         try:
             amount = float(self.entries["amount"].text().replace(",", "."))
+            if amount <= 0:
+                raise ValueError("Сумма операции должна быть больше 0.")
+
             avg_amount = float(self.entries["avg_amount_30d"].text().replace(",", "."))
             if avg_amount <= 0:
                 raise ValueError("Средняя сумма за 30 дней должна быть больше 0.")
@@ -314,16 +357,34 @@ class FraudDetectionApp(QMainWindow):
             if not (0.0 <= ip_risk <= 1.0):
                 raise ValueError("Оценка риска IP-адреса должна быть в диапазоне от 0.0 до 1.0.")
 
+            failed_pin = int(self.entries["failed_pin_attempts_24h"].text())
+            if failed_pin < 0:
+                raise ValueError("Количество неверных попыток ввода PIN не может быть отрицательным.")
+
+            tenure = int(self.entries["customer_tenure_days"].text())
+            if tenure < 0:
+                raise ValueError("Стаж клиента не может быть отрицательным.")
+
+            account_balance = float(self.entries["account_balance"].text().replace(",", "."))
+
+            tx_1h = int(self.entries["num_transactions_last_1h"].text())
+            if tx_1h < 0:
+                raise ValueError("Количество транзакций за последний час не может быть отрицательным.")
+
+            distance = float(self.entries["distance_from_home_km"].text().replace(",", "."))
+            if distance < 0:
+                raise ValueError("Расстояние от дома не может быть отрицательным.")
+
             transaction = {
                 "amount": amount,
                 "avg_amount_30d": avg_amount,
                 "amount_to_avg_ratio": amount / avg_amount,
                 "ip_address_risk_score": ip_risk,
-                "failed_pin_attempts_24h": int(self.entries["failed_pin_attempts_24h"].text()),
-                "customer_tenure_days": int(self.entries["customer_tenure_days"].text()),
-                "account_balance": float(self.entries["account_balance"].text().replace(",", ".")),
-                "num_transactions_last_1h": int(self.entries["num_transactions_last_1h"].text()),
-                "distance_from_home_km": float(self.entries["distance_from_home_km"].text().replace(",", ".")),
+                "failed_pin_attempts_24h": failed_pin,
+                "customer_tenure_days": tenure,
+                "account_balance": account_balance,
+                "num_transactions_last_1h": tx_1h,
+                "distance_from_home_km": distance,
                 "merchant_category": self.combos["merchant_category"].currentData(),
                 "transaction_type": self.combos["transaction_type"].currentData(),
                 "device_type": self.combos["device_type"].currentData(),
